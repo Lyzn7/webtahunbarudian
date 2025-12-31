@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=1, minimum-scale=1, maximum-scale=5">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Nadi Company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0a0c10;
+      --glass: rgba(8, 10, 15, 0.72);
+      --accent: #f77bfc;
+      --accent-2: #5ed4ff;
+      --text: #e9edf5;
+      --muted: #9da5b8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      background: var(--ink);
+      color: var(--text);
+      min-height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(247, 123, 252, 0.12), transparent 35%),
+                  radial-gradient(circle at 80% 80%, rgba(94, 212, 255, 0.12), transparent 32%),
+                  var(--ink);
+      opacity: 0;
+      transition: opacity 2.4s ease;
+      z-index: 0;
+      pointer-events: none;
+    }
+    body.bg-visible::before { opacity: 1; }
+    .photo-field {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+    body.bg-visible .photo-field {
+      opacity: 0.78;
+      transition: opacity 2s ease;
+    }
+    .photo {
+      position: absolute;
+      width: 150px;
+      aspect-ratio: 3 / 4;
+      background-size: cover;
+      background-position: center;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0.75;
+      animation-name: drift;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+      will-change: transform;
+      transform-origin: center;
+    }
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(160deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.05) 60%, transparent 100%);
+      mix-blend-mode: multiply;
+    }
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) rotate(var(--r-start)); }
+      to   { transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--r-end)); }
+    }
+    main {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 48px 24px;
+    }
+    .glass-card {
+      width: min(960px, 92vw);
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: 32px 34px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: grid;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle at 30% 20%, rgba(247, 123, 252, 0.18), transparent 40%),
+                  radial-gradient(circle at 72% 70%, rgba(94, 212, 255, 0.18), transparent 38%);
+      opacity: 0.8;
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .glass-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(247, 123, 252, 0.35), rgba(94, 212, 255, 0.28));
+      opacity: 0.06;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .glass-card > * { position: relative; z-index: 2; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .pill span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px rgba(94, 212, 255, 0.75);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.5px;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.6;
+      max-width: 780px;
+    }
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+      justify-content: center;
+    }
+    .message-box {
+      display: none;
+      margin: 10px auto 0;
+      padding: 0;
+      border-radius: 18px;
+      background: transparent;
+      border: none;
+      min-height: 100px;
+      max-width: 780px;
+      box-shadow: none;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      z-index: 2;
+    }
+    .message-box::before {
+      content: "";
+      display: block;
+      width: 68px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      margin: 0 0 12px 0;
+      opacity: 0.75;
+    }
+    .sticker-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+      transition: opacity 0.5s ease;
+      z-index: 2;
+    }
+    .sticker-box img {
+      max-width: 180px;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .sticker-box img.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .message-text {
+      text-align: left;
+      display: inline-block;
+      transition: opacity 0.5s ease;
+    }
+    .message-box.visible {
+      display: block;
+      animation: fadeIn 0.6s ease forwards;
+    }
+    .message-text::after {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 18px;
+      margin-left: 4px;
+      background: var(--accent-2);
+      border-radius: 2px;
+      animation: blink 0.9s steps(2, start) infinite;
+      vertical-align: -3px;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      50.1%, 100% { opacity: 0; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    button {
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      border-radius: 14px;
+      transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+    }
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #0b0d12;
+      padding: 14px 20px;
+      box-shadow: 0 12px 30px rgba(94, 212, 255, 0.35);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    button:hover { transform: translateY(-2px); }
+    button:active { transform: translateY(0); }
+    .footer-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 640px) {
+      .glass-card { padding: 26px 22px; }
+      .photo { width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="photo-field" id="photoField" aria-hidden="true"></div>
+
+  <main>
+    <div class="pill"><span></span> Nadi History</div>
+    <article class="glass-card">
+      
+      <h1>Heii Kamu Yang Sok Imut ,meski memang imut si</h1>
+      <p class="lead">
+        Aku ada mau ngomong niih
+      </p>
+      <div class="cta">
+        <button class="btn-primary" id="primaryAction">Putar Pesan sekarang</button>
+    
+      </div>
+      <div class="message-box" id="messageBox">
+        <div class="sticker-box" id="stickerBox"></div>
+        <div class="message-text" id="messageText"></div>
+      </div>
+     
+    </article>
+  </main>
+
+  <audio id="bgAudio" src="1thousand.mp3" preload="auto"></audio>
+
+  <script>
+    const photoSources = [
+      'asset/WhatsApp Image 2025-12-26 at 3.58.12 PM.jpeg',
+      'asset/WhatsApp Image 2025-12-26 at 3.59.59 PM.jpeg',
+      'asset/WhatsApp Image 2025-12-26 at 4.00.24 PM.jpeg',
+      'asset/WhatsApp Image 2025-12-26 at 9.55.00 PM.jpeg',
+      'asset/WhatsApp Image 2025-12-26 at 9.55.01 PM.jpeg',
+      'asset/WhatsApp Image 2025-12-26 at 9.55.02 PM.jpeg',
+      'asset/WhatsApp Image 2025-12-26 at 9.55.16 PM.jpeg'
+    ];
+
+    const field = document.getElementById('photoField');
+    const photoCount = 22;
+    const playButton = document.getElementById('primaryAction');
+    const messageBox = document.getElementById('messageBox');
+    const stickerBox = document.getElementById('stickerBox');
+    const messageText = document.getElementById('messageText');
+    const bgAudio = document.getElementById('bgAudio');
+    const bodyEl = document.body;
+    const pill = document.querySelector('.pill');
+    const heading = document.querySelector('h1');
+    const lead = document.querySelector('.lead');
+    const cta = document.querySelector('.cta');
+    const stickers = [
+      `<img src="asset/gif/download.gif" alt="Sticker 1">`,
+      `<img src="asset/gif/download (1).gif" alt="Sticker 2">`,
+      `<img src="asset/gif/download (2).gif" alt="Sticker 3">`,
+      `<img src="asset/gif/download (3).gif" alt="Sticker 4">`,
+      `<img src="asset/gif/download (4).gif" alt="Sticker 5">`,
+      `<img src="asset/gif/download (5).gif" alt="Sticker 6">`,
+      `<img src="asset/gif/Unimaginable Marriage.gif" alt="Sticker 7">`
+    ];
+    const messages = [
+      'Tahun baru ini aku nggak minta yang aneh-aneh.',
+      'Aku cuma mau tetap sama kamu — kamu yang kadang pemarah, kamu yang nggak suka disalahkan, kamu yang jarang mandi 😅',
+      'Tapi justru itu yang bikin kamu jadi kamu. Di balik semua itu, kamu imut, cantik, dan aku tahu betul betapa kerasnya kamu berjuang setiap hari.',
+      'Terima kasih sudah bertahan sejauh ini, terima kasih sudah kuat, dan terima kasih sudah mau jadi bagian dari hidupku.',
+      'Semoga di tahun yang baru ini, kamu tetap jadi dirimu — dan semoga aku masih boleh jadi orang yang kamu pilih, meski kadang aku salah, nyebelin, dan nggak sempurna.',
+      'Selamat tahun baru, untuk perempuan paling spesial di hidupku 🤍'
+    ];
+    let isTyping = false;
+    let currentMessage = 0;
+
+    function rand(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createPhoto(idx) {
+      const el = document.createElement('div');
+      el.className = 'photo';
+      el.style.backgroundImage = `url("${photoSources[idx % photoSources.length]}")`;
+      el.style.left = `${rand(0, 92)}vw`;
+      el.style.top = `${rand(0, 88)}vh`;
+      el.style.setProperty('--tx', `${rand(-20, 20)}vw`);
+      el.style.setProperty('--ty', `${rand(-16, 16)}vh`);
+      el.style.setProperty('--r-start', `${rand(-8, 8)}deg`);
+      el.style.setProperty('--r-end', `${rand(-16, 16)}deg`);
+      el.style.animationDuration = `${rand(12, 24)}s`;
+      el.style.animationDelay = `${rand(-10, 0)}s`;
+      el.style.width = `${rand(120, 180)}px`;
+      return el;
+    }
+
+    function renderPhotos() {
+      field.innerHTML = '';
+      for (let i = 0; i < photoCount; i += 1) {
+        field.appendChild(createPhoto(i));
+      }
+    }
+
+    renderPhotos();
+
+    function typeOut(text, onComplete) {
+      messageText.textContent = '';
+      let idx = 0;
+
+      const run = () => {
+        if (idx < text.length) {
+          messageText.textContent += text.charAt(idx);
+          idx += 1;
+          setTimeout(run, 28 + Math.random() * 42);
+        } else if (onComplete) {
+          setTimeout(onComplete, 1000);
+        }
+      };
+
+      run();
+    }
+
+    function playMessages() {
+      if (currentMessage >= messages.length) return;
+      messageText.style.opacity = 0;
+      stickerBox.style.opacity = 0;
+
+      setTimeout(() => {
+        stickerBox.innerHTML = stickers[currentMessage % stickers.length];
+        const stickerImg = stickerBox.querySelector('img');
+        if (stickerImg) {
+          requestAnimationFrame(() => stickerImg.classList.add('show'));
+        }
+        stickerBox.style.opacity = 1;
+
+        messageText.textContent = '';
+        messageText.style.opacity = 1;
+
+        typeOut(messages[currentMessage], () => {
+          currentMessage += 1;
+          playMessages();
+        });
+      }, 320);
+    }
+
+    playButton.addEventListener('click', () => {
+      if (isTyping) return;
+      isTyping = true;
+      bodyEl.classList.add('bg-visible');
+      messageBox.classList.add('visible');
+      playButton.disabled = true;
+      playButton.textContent = 'Sedang memutar...';
+      [pill, heading, lead, cta].forEach((el) => {
+        if (el) el.style.display = 'none';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (bgAudio) {
+        bgAudio.currentTime = 0;
+        bgAudio.play().catch(() => {});
+      }
+      playMessages();
+    });
+
+    const shareButton = document.getElementById('shareAction');
+    if (shareButton) {
+      shareButton.addEventListener('click', () => {
+        navigator.clipboard?.writeText(window.location.href)
+          .catch(() => {});
+        alert('Tautan halaman sudah disalin. Kirim ke pasanganmu!');
+      });
+    }
+  </script>
+</body>
+</html>
